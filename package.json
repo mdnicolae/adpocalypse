@@ -1,0 +1,21 @@
+{
+  "name": "adpocalypse",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AdPocalypse - viral browser game where you close fake ads to survive.",
+  "packageManager": "bun@1.1.34",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "docker compose up --build",
+    "build": "bun run --filter frontend build",
+    "test": "bun --filter backend test",
+    "deploy": "bun run --filter backend deploy && bun run --filter frontend deploy",
+    "lint": "bun run --filter '*' lint --if-present"
+  },
+  "engines": {
+    "bun": ">=1.1.0"
+  }
+}

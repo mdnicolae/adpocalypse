@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#0b0d12" />
+    <meta name="description" content="AdPocalypse - close the ads before they close you. Survive the internet without an ad blocker." />
+    <meta property="og:title" content="AdPocalypse" />
+    <meta property="og:description" content="The ad blockers are gone. Survive." />
+    <meta property="og:type" content="website" />
+    <title>AdPocalypse</title>
+    <style>
+      :root { color-scheme: dark; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        width: 100%;
+        background: #0b0d12;
+        color: #e7eaf0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        overflow: hidden;
+        overscroll-behavior: none;
+        touch-action: manipulation;
+      }
+      #game {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #game canvas {
+        display: block;
+        max-width: 100vw;
+        max-height: 100vh;
+      }
+      #boot-loader {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        z-index: 1;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+      }
+      #boot-loader.hidden { display: none; }
+      .pulse {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #ff3b30;
+        animation: pulse 0.9s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.6); opacity: 0.5; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="boot-loader"><div class="pulse"></div><div>LOADING ADPOCALYPSE</div></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
